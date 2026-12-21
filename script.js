@@ -2,42 +2,67 @@
   var cfg = window.WORKSHOP || {};
 
   // ---- values derived from config --------------------------------------
-  var values = {
-    workshopDate: cfg.workshopDate || "",
-    workshopTime: cfg.workshopTime || "",
-    closingDate: cfg.closingDate || "",
-    recordingAnswer: cfg.recordingAnswer || "",
-    daysLeft: "",
-    sessionLine: "",
-    formTag: "",
-    closeLine: ""
-  };
+  var IST = "Asia/Kolkata";
+  var start = cfg.workshopStart ? new Date(cfg.workshopStart) : null;
+  if (start && isNaN(start)) start = null;
+  var closes = cfg.registrationCloses ? new Date(cfg.registrationCloses) : start;
+  if (closes && isNaN(closes)) closes = start;
+  var closed = false;
 
-  if (cfg.examDate) {
-    var exam = new Date(cfg.examDate + "T00:00:00+05:30");
-    var days = Math.ceil((exam - new Date()) / 86400000);
-    if (days > 0) values.daysLeft = String(days);
+  function fmt(date, opts) {
+    opts.timeZone = IST;
+    return new Intl.DateTimeFormat("en-IN", opts).format(date);
   }
-  if (values.workshopDate) {
-    values.sessionLine = values.workshopDate + (values.workshopTime ? ", " + values.workshopTime + " IST" : "");
-    var tag = ["Live once", values.workshopDate];
-    if (cfg.seats > 0) tag.push(cfg.seats + " seats");
-    values.formTag = tag.join(" · ");
-    values.closeLine = [values.workshopDate, values.workshopTime && values.workshopTime + " IST", "Live once", "Free"]
-      .filter(Boolean).join(" · ");
+  function plural(n, word) { return n + " " + word + (n === 1 ? "" : "s"); }
+
+  // "41 hours", "25 minutes", or "" once registration has closed.
+  function timeLeft(now) {
+    if (!closes) return "";
+    var mins = Math.floor((closes - now) / 60000);
+    if (mins <= 0) return "";
+    if (mins < 60) return plural(mins, "minute");
+    var hours = Math.floor(mins / 60);
+    return hours <= 99 ? plural(hours, "hour") : plural(Math.floor(hours / 24), "day");
+  }
+
+  function compute() {
+    var now = new Date();
+    var v = { recordingAnswer: cfg.recordingAnswer || "", workshopDate: "", workshopTime: "", sessionLine: "", daysLeft: "", timeLeft: timeLeft(now), formTag: "", closeLine: "" };
+    closed = !!closes && now >= closes;
+    if (start) {
+      v.workshopDate = fmt(start, { weekday: "short", day: "numeric", month: "short" });
+      v.workshopTime = fmt(start, { hour: "numeric", minute: "2-digit", hour12: true }).toUpperCase();
+      v.sessionLine = v.workshopDate + ", " + v.workshopTime + " IST";
+      v.closeLine = [v.sessionLine, "Live once", "Free"].join(" · ");
+    }
+    if (cfg.examDate) {
+      var days = Math.ceil((new Date(cfg.examDate + "T00:00:00+05:30") - now) / 86400000);
+      if (days > 0) v.daysLeft = String(days);
+    }
+    if (closed) v.formTag = "Registration closed";
+    else if (v.timeLeft) v.formTag = v.timeLeft + " left to register" + (cfg.seats > 0 ? " · " + cfg.seats + " seats" : "");
+    return v;
   }
 
   // data-text fills an element when a value exists (otherwise its default
   // text stays); data-if hides an element whose value is empty.
-  document.querySelectorAll("[data-text]").forEach(function (el) {
-    var v = values[el.getAttribute("data-text")];
-    if (v) el.textContent = v;
-  });
-  document.querySelectorAll("[data-if]").forEach(function (el) {
-    if (!values[el.getAttribute("data-if")]) el.remove();
-  });
-  var bar = document.getElementById("urgency");
-  if (bar && bar.querySelector(".urgency__row").children.length) bar.hidden = false;
+  function render() {
+    var values = compute();
+    document.querySelectorAll("[data-text]").forEach(function (el) {
+      var v = values[el.getAttribute("data-text")];
+      if (v) el.textContent = v;
+    });
+    document.querySelectorAll("[data-if]").forEach(function (el) {
+      el.hidden = !values[el.getAttribute("data-if")];
+    });
+    var bar = document.getElementById("urgency");
+    bar.hidden = !bar.querySelector(".urgency__row > :not([hidden])");
+    document.querySelectorAll("form[data-signup] button").forEach(function (btn) {
+      if (closed) { btn.disabled = true; btn.textContent = "Registration closed"; }
+    });
+  }
+  render();
+  setInterval(render, 30000);
 
   document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -66,6 +91,7 @@
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      if (closed) return;
       var name = form.elements.name;
       var phone = form.elements.phone;
       var digits = phone.value.replace(/\D/g, "").replace(/^(91|0)(?=\d{10}$)/, "");

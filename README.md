@@ -10,14 +10,14 @@ Everything that changes per workshop lives in `config.js`:
 
 | Setting | What it does |
 |---|---|
+| `workshopStart` | Workshop start with the IST offset. Sets the date and time on the page and the "hours left to register" countdown |
+| `registrationCloses` | When registration really closes. Empty means it closes when the workshop starts |
 | `examDate` | Drives the "days to JEE Main January" count |
-| `workshopDate`, `workshopTime` | Shown in the hero, top bar and closing band |
-| `closingDate` | "Registration closes" in the top bar |
 | `seats` | Real seat limit. Leave `0` if there is no cap |
 | `recordingAnswer` | Answer to "Will there be a recording?" |
 | `formEndpoint` | URL that receives sign-ups as a JSON POST `{ name, phone, source }` |
 
-Anything left empty is hidden on the page. Until `formEndpoint` is set, the form validates input but sends nothing and tells the student sign-ups are not open yet.
+Anything left empty is hidden on the page. The countdown is real: when it reaches zero the forms switch to "Registration closed". Until `formEndpoint` is set, the form validates input but sends nothing and tells the student sign-ups are not open yet.
 
 ## To replace
 

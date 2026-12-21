@@ -15,9 +15,9 @@
 
 <div class="urgency" id="urgency" hidden>
   <div class="wrap urgency__row">
-    <span class="urgency__days" data-if="daysLeft"><span data-text="daysLeft"></span> days to JEE Main January</span>
-    <span data-if="sessionLine">One live session: <span data-text="sessionLine"></span></span>
-    <span data-if="closingDate">Registration closes <span data-text="closingDate"></span></span>
+    <span class="urgency__days" data-if="timeLeft" aria-live="off"><span data-text="timeLeft"></span> left to register</span>
+    <span data-if="sessionLine">Live once: <span data-text="sessionLine"></span></span>
+    <span data-if="daysLeft"><span data-text="daysLeft"></span> days to JEE Main January</span>
   </div>
 </div>
 
@@ -42,8 +42,8 @@
   <div class="wrap hero__grid">
     <div class="hero__copy">
       <p class="eyebrow eyebrow--dot">Free workshop • Live online • 2 hours • Class 12 • JEE Main January</p>
-      <h1>Your last 30 days before JEE Main need a plan. Get one from IITians in <em>2 hours.</em></h1>
-      <p class="lead">IIT students show you what to revise, what to skip and what to attempt first.</p>
+      <h1>Your 30-day JEE Main plan, in <em>2 hours.</em></h1>
+      <p class="lead">IIT students show you what to revise, skip and attempt first.</p>
       <dl class="meta">
         <div><dt>Date</dt><dd data-text="workshopDate">TBA</dd></div>
         <div><dt>Time (IST)</dt><dd data-text="workshopTime">TBA</dd></div>
@@ -230,7 +230,7 @@
 </footer>
 
 <div class="sticky">
-  <div><strong data-if="daysLeft"><span data-text="daysLeft"></span> days left</strong><span>Free · 2 hours</span></div>
+  <div><strong data-if="timeLeft"><span data-text="timeLeft"></span> left</strong><span>Free · 2 hours</span></div>
   <a class="btn" href="#register">Reserve my free seat</a>
 </div>
 
