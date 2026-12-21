@@ -56,8 +56,6 @@
     document.querySelectorAll("[data-if]").forEach(function (el) {
       el.hidden = !values[el.getAttribute("data-if")];
     });
-    var bar = document.getElementById("urgency");
-    if (bar) bar.hidden = !bar.querySelector(".urgency__row > :not([hidden])");
     document.querySelectorAll("form[data-signup] button, form[data-register] button").forEach(function (btn) {
       if (closed) { btn.disabled = true; btn.textContent = "Registration closed"; }
     });
