@@ -365,3 +365,13 @@ h1 { font-size: clamp(40px, 5.8vw, 72px); line-height: 1.04; font-weight: 700; l
   .steps li { grid-template-columns: 104px 1fr; gap: 14px; padding: 14px 0; }
   .steps p { font-size: 15px; }
 }
+
+/* keep the "what you'll learn" heading inside its column at every width */
+.learn__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; }
+.learn__grid .display { font-size: clamp(34px, 4vw, 56px); }
+.learn__grid .display em { white-space: normal; }
+@media (max-width: 1000px) { .learn__grid { grid-template-columns: minmax(0, 1fr); gap: 36px; } }
+@media (max-width: 640px) { .learn__grid { gap: 24px; } }
+@media (min-width: 1001px) { .faq { grid-template-columns: minmax(300px, 1fr) minmax(0, 752px); gap: 56px; } }
+.faq .display { font-size: clamp(34px, 4vw, 56px); }
+.learn__grid .display em { display: block; }
