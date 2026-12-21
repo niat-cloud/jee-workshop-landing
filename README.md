@@ -1,6 +1,6 @@
 # JEE workshop landing page
 
-Landing page for NIAT's free 2-hour live JEE Main January strategy workshop for Class 12 students.
+Landing page for NIAT's free 1-hour live JEE Main strategy workshop for Class 12 students.
 
 Plain HTML, CSS and JavaScript. No build step: open `index.html`, or host the folder on any static host (GitHub Pages, Netlify, Vercel).
 
@@ -12,7 +12,7 @@ Everything that changes per workshop lives in `config.js`:
 |---|---|
 | `workshopStart` | Workshop start with the IST offset. Sets the date and time on the page and the "hours left to register" countdown |
 | `registrationCloses` | When registration really closes. Empty means it closes when the workshop starts |
-| `examDate` | Drives the "days to JEE Main January" count |
+| `examDate` | Drives the "days to JEE Main" count |
 | `seats` | Real seat limit. Leave `0` if there is no cap |
 | `recordingAnswer` | Answer to "Will there be a recording?" |
 | `formEndpoint` | URL that receives sign-ups as a JSON POST `{ name, phone, source }` |
