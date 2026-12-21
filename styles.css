@@ -269,3 +269,15 @@ h1 { font-size: clamp(40px, 5.8vw, 72px); line-height: 1.04; font-weight: 700; l
 .meta small, .reg__facts small { display: block; margin-top: 4px; font-size: 12px; font-weight: 600; color: var(--crimson); white-space: nowrap; }
 .clock { color: var(--crimson); }
 @media (min-width: 641px) { .meta div:has(.clock) { text-align: center; } }
+
+/* 30-day plan: days appear one by one, then test and fix days light up */
+.sw--study { background: #E4DED6; }
+.plan__note { margin-top: 14px; font-size: 14px; color: var(--body); }
+.plan__note strong { color: var(--ink); font-weight: 600; }
+@keyframes plan-pop { from { opacity: 0; transform: translateY(6px); } }
+@keyframes plan-light { from { background: #F1EEEA; font-weight: 400; scale: 1; } 50% { scale: 1.2; } to { scale: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .plan.is-waiting .plan__grid li { opacity: 0; }
+  .plan.is-live .plan__grid li { animation: plan-pop .3s both; animation-delay: calc(var(--i) * 35ms); }
+  .plan.is-live .plan__grid .is-mock, .plan.is-live .plan__grid .is-rev { animation: plan-pop .3s both, plan-light .5s both; animation-delay: calc(var(--i) * 35ms), calc(1.3s + var(--i) * 45ms); }
+}

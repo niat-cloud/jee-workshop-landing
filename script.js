@@ -69,14 +69,27 @@
 
   // ---- 30-day plan grid ------------------------------------------------
   var mock = [6, 12, 18, 24, 28];
-  var rev = [7, 14, 21, 27, 29, 30];
+  var rev = [7, 13, 19, 25, 29, 30];
   var grid = document.getElementById("plan-grid");
   for (var d = 1; grid && d <= 30; d++) {
     var li = document.createElement("li");
+    li.style.setProperty("--i", d - 1);
     li.textContent = d;
     if (mock.indexOf(d) > -1) { li.className = "is-mock"; li.setAttribute("aria-label", "Day " + d + ", mock test"); }
-    else if (rev.indexOf(d) > -1) { li.className = "is-rev"; li.setAttribute("aria-label", "Day " + d + ", revision"); }
+    else if (rev.indexOf(d) > -1) { li.className = "is-rev"; li.setAttribute("aria-label", "Day " + d + ", fix mistakes"); }
     grid.appendChild(li);
+  }
+  // Play the plan animation when the card scrolls into view.
+  var plan = grid && grid.parentNode;
+  if (plan && "IntersectionObserver" in window) {
+    plan.classList.add("is-waiting");
+    var seen = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      plan.classList.remove("is-waiting");
+      plan.classList.add("is-live");
+      seen.disconnect();
+    }, { threshold: 0.4 });
+    seen.observe(plan);
   }
 
   // ---- sign-up forms (landing page) ------------------------------------
