@@ -10,7 +10,7 @@ Everything that changes per workshop lives in `config.js`:
 
 | Setting | What it does |
 |---|---|
-| `workshopStart` | Workshop start with the IST offset. Sets the date and time on the page and the "hours left to register" countdown |
+| `workshopStart` | Workshop start with the IST offset. Sets the date and time on the page and the live countdown to the close of registration |
 | `registrationCloses` | When registration really closes. Empty means it closes when the workshop starts |
 | `examDate` | Drives the "days to JEE Main" count |
 | `seats` | Real seat limit. Leave `0` if there is no cap |

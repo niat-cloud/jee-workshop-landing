@@ -13,16 +13,15 @@
     opts.timeZone = IST;
     return new Intl.DateTimeFormat("en-IN", opts).format(date);
   }
-  function plural(n, word) { return n + " " + word + (n === 1 ? "" : "s"); }
 
-  // "41 hours", "25 minutes", or "" once registration has closed.
+  // Time until registration closes as a ticking clock, e.g. "47:12:08",
+  // or "" once it has closed.
+  function pad(n) { return n < 10 ? "0" + n : String(n); }
   function timeLeft(now) {
     if (!closes) return "";
-    var mins = Math.floor((closes - now) / 60000);
-    if (mins <= 0) return "";
-    if (mins < 60) return plural(mins, "minute");
-    var hours = Math.floor(mins / 60);
-    return hours <= 99 ? plural(hours, "hour") : plural(Math.floor(hours / 24), "day");
+    var secs = Math.floor((closes - now) / 1000);
+    if (secs <= 0) return "";
+    return pad(Math.floor(secs / 3600)) + ":" + pad(Math.floor(secs / 60) % 60) + ":" + pad(secs % 60);
   }
 
   function compute() {
@@ -42,7 +41,7 @@
       if (days > 0) v.daysLeft = String(days);
     }
     if (closed) v.formTag = "Registration closed";
-    else if (v.timeLeft) v.formTag = v.timeLeft + " left to register" + (cfg.seats > 0 ? " · " + cfg.seats + " seats" : "");
+    else if (v.timeLeft) v.formTag = "₹0 for the next " + v.timeLeft + (cfg.seats > 0 ? " · " + cfg.seats + " seats" : "");
     return v;
   }
 
@@ -52,7 +51,7 @@
     var values = compute();
     document.querySelectorAll("[data-text]").forEach(function (el) {
       var v = values[el.getAttribute("data-text")];
-      if (v) el.textContent = v;
+      if (v && el.textContent !== v) el.textContent = v;
     });
     document.querySelectorAll("[data-if]").forEach(function (el) {
       el.hidden = !values[el.getAttribute("data-if")];
@@ -65,7 +64,7 @@
   }
   window.WORKSHOP_STATE = { isClosed: function () { return closed; } };
   render();
-  setInterval(render, 30000);
+  setInterval(render, 1000);
 
   var year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();

@@ -3,7 +3,7 @@
 window.WORKSHOP = {
   // When the workshop starts, with the +05:30 offset for IST,
   // e.g. "2026-12-23T18:00:00+05:30". The date and time shown on the page and
-  // the "hours left to register" countdown both come from this.
+  // the live countdown both come from this.
   workshopStart: "2026-12-23T19:30:00+05:30",
 
   // When registration really closes. Leave empty to close it when the workshop

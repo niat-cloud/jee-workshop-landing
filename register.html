@@ -16,7 +16,8 @@
 
 <div class="urgency" id="urgency" hidden>
   <div class="wrap urgency__row">
-    <span class="urgency__days" data-if="timeLeft"><span data-text="timeLeft"></span> left to register</span>
+    <span class="urgency__days" data-if="timeLeft">₹0 only for the next <span data-text="timeLeft"></span></span>
+    <span data-if="timeLeft">Then registration closes</span>
     <span data-if="sessionLine">Live once: <span data-text="sessionLine"></span></span>
   </div>
 </div>
@@ -41,11 +42,11 @@
       <div><dt>Date</dt><dd data-text="workshopDate">TBA</dd></div>
       <div><dt>Time (IST)</dt><dd data-text="workshopTime">TBA</dd></div>
       <div><dt>Where</dt><dd>Online, on your phone</dd></div>
-      <div><dt>Fee</dt><dd>₹0</dd></div>
+      <div><dt>Fee</dt><dd>₹0 <small data-if="timeLeft">for the next <span data-text="timeLeft"></span></small></dd></div>
     </dl>
   </aside>
 
-  <section class="reg__card" aria-live="polite">
+  <section class="reg__card">
 
     <form class="form" id="register-form" data-register novalidate>
       <div>

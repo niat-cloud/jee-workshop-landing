@@ -15,9 +15,9 @@
 
 <div class="urgency" id="urgency" hidden>
   <div class="wrap urgency__row">
-    <span class="urgency__days" data-if="timeLeft" aria-live="off"><span data-text="timeLeft"></span> left to register</span>
+    <span class="urgency__days" data-if="timeLeft">₹0 only for the next <span data-text="timeLeft"></span></span>
+    <span data-if="timeLeft">Then registration closes</span>
     <span data-if="sessionLine">Live once: <span data-text="sessionLine"></span></span>
-    <span data-if="daysLeft"><span data-text="daysLeft"></span> days to JEE Main</span>
   </div>
 </div>
 
@@ -48,7 +48,7 @@
         <div><dt>Date</dt><dd data-text="workshopDate">TBA</dd></div>
         <div><dt>Time (IST)</dt><dd data-text="workshopTime">TBA</dd></div>
         <div><dt>Where</dt><dd>Online, on your phone</dd></div>
-        <div><dt>Fee</dt><dd>₹0</dd></div>
+        <div><dt>Fee</dt><dd>₹0 <small data-if="timeLeft">for the next <span data-text="timeLeft"></span></small></dd></div>
       </dl>
       <div class="plan">
         <div class="plan__head">
@@ -230,7 +230,7 @@
 </footer>
 
 <div class="sticky">
-  <div><strong data-if="timeLeft"><span data-text="timeLeft"></span> left</strong><span>Free · 1 hour</span></div>
+  <div><strong data-if="timeLeft">₹0 for <span data-text="timeLeft"></span></strong><span>Then registration closes</span></div>
   <a class="btn" href="register.html">Reserve my free seat</a>
 </div>
 
