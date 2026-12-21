@@ -41,7 +41,7 @@
       if (days > 0) v.daysLeft = String(days);
     }
     if (closed) v.formTag = "Registration closed";
-    else if (v.timeLeft) v.formTag = "₹0 for the next " + v.timeLeft + (cfg.seats > 0 ? " · " + cfg.seats + " seats" : "");
+    else if (v.timeLeft) v.formTag = "Closes in " + v.timeLeft + (cfg.seats > 0 ? " · " + cfg.seats + " seats" : "");
     return v;
   }
 
