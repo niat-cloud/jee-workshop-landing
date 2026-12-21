@@ -10,7 +10,7 @@ window.WORKSHOP = {
   // starts. After this moment the forms switch to "Registration closed".
   registrationCloses: "",
 
-  // First day of JEE Main, as YYYY-MM-DD. Drives the "days to JEE Main" count.
+  // First day of JEE Mains, as YYYY-MM-DD. Drives the "days to JEE Mains" count.
   examDate: "",
 
   // Real seat limit, e.g. 500. Leave 0 if there is no cap.
