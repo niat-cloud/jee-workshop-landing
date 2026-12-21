@@ -267,3 +267,4 @@ h1 { font-size: clamp(40px, 5.8vw, 72px); line-height: 1.04; font-weight: 700; l
 /* live countdown */
 [data-text="timeLeft"], .tag { font-variant-numeric: tabular-nums; }
 .meta small, .reg__facts small { display: block; margin-top: 4px; font-size: 12px; font-weight: 600; color: var(--crimson); white-space: nowrap; }
+.clock { color: var(--crimson); }
