@@ -15,9 +15,13 @@ Everything that changes per workshop lives in `config.js`:
 | `examDate` | Drives the "days to JEE Main" count |
 | `seats` | Real seat limit. Leave `0` if there is no cap |
 | `recordingAnswer` | Answer to "Will there be a recording?" |
-| `formEndpoint` | URL that receives sign-ups as a JSON POST `{ name, phone, source }` |
+| `googleForm` | The Google Form that stores registrations: its response URL, the entry ID of each question and the slot text |
 
-Anything left empty is hidden on the page. The countdown is real: when it reaches zero the forms switch to "Registration closed". Until `formEndpoint` is set, the form validates input but sends nothing and tells the student sign-ups are not open yet.
+Anything left empty is hidden on the page. The countdown is real: when it reaches zero the forms switch to "Registration closed". ## How registration works
+
+Every "Reserve my free seat" button opens `register.html`. That page asks the same eight questions as the Google Form, checks them with the same rules, and posts the answers straight into the form, so responses appear in the form's sheet. The student never leaves the site.
+
+If you change a question or the slot option in the Google Form, update `googleForm` in `config.js` and the matching field in `register.html`, or new responses will be rejected by Google without any error on the page.
 
 ## To replace
 

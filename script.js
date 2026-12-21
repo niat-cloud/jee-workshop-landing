@@ -27,13 +27,15 @@
 
   function compute() {
     var now = new Date();
-    var v = { recordingAnswer: cfg.recordingAnswer || "", workshopDate: "", workshopTime: "", sessionLine: "", daysLeft: "", timeLeft: timeLeft(now), formTag: "", closeLine: "" };
+    var v = { recordingAnswer: cfg.recordingAnswer || "", workshopDate: "", workshopTime: "", sessionLine: "", daysLeft: "", timeLeft: timeLeft(now), formTag: "", closeLine: "", slotLine: "", doneLine: "" };
     closed = !!closes && now >= closes;
     if (start) {
       v.workshopDate = fmt(start, { weekday: "short", day: "numeric", month: "short" });
       v.workshopTime = fmt(start, { hour: "numeric", minute: "2-digit", hour12: true }).toUpperCase();
       v.sessionLine = v.workshopDate + ", " + v.workshopTime + " IST";
       v.closeLine = [v.sessionLine, "Live once", "Free"].join(" · ");
+      v.slotLine = v.sessionLine;
+      v.doneLine = "See you on " + v.workshopDate + " at " + v.workshopTime + " IST. The joining link will arrive on WhatsApp.";
     }
     if (cfg.examDate) {
       var days = Math.ceil((new Date(cfg.examDate + "T00:00:00+05:30") - now) / 86400000);
@@ -56,21 +58,23 @@
       el.hidden = !values[el.getAttribute("data-if")];
     });
     var bar = document.getElementById("urgency");
-    bar.hidden = !bar.querySelector(".urgency__row > :not([hidden])");
-    document.querySelectorAll("form[data-signup] button").forEach(function (btn) {
+    if (bar) bar.hidden = !bar.querySelector(".urgency__row > :not([hidden])");
+    document.querySelectorAll("form[data-signup] button, form[data-register] button").forEach(function (btn) {
       if (closed) { btn.disabled = true; btn.textContent = "Registration closed"; }
     });
   }
+  window.WORKSHOP_STATE = { isClosed: function () { return closed; } };
   render();
   setInterval(render, 30000);
 
-  document.getElementById("year").textContent = new Date().getFullYear();
+  var year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
 
   // ---- 30-day plan grid ------------------------------------------------
   var mock = [6, 12, 18, 24, 28];
   var rev = [7, 14, 21, 27, 29, 30];
   var grid = document.getElementById("plan-grid");
-  for (var d = 1; d <= 30; d++) {
+  for (var d = 1; grid && d <= 30; d++) {
     var li = document.createElement("li");
     li.textContent = d;
     if (mock.indexOf(d) > -1) { li.className = "is-mock"; li.setAttribute("aria-label", "Day " + d + ", mock test"); }
@@ -78,7 +82,9 @@
     grid.appendChild(li);
   }
 
-  // ---- sign-up forms ---------------------------------------------------
+  // ---- sign-up forms (landing page) ------------------------------------
+  // The two short forms collect name and number, then hand over to
+  // register.html, which asks the remaining questions and saves everything.
   function setError(input, show) {
     var msg = input.parentNode.querySelector(".field__error");
     input.setAttribute("aria-invalid", show ? "true" : "false");
@@ -86,45 +92,19 @@
   }
 
   document.querySelectorAll("form[data-signup]").forEach(function (form) {
-    var status = form.querySelector("[data-status]");
-    var button = form.querySelector("button");
-
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       if (closed) return;
       var name = form.elements.name;
       var phone = form.elements.phone;
       var digits = phone.value.replace(/\D/g, "").replace(/^(91|0)(?=\d{10}$)/, "");
-      var badName = name.value.trim().length < 2;
+      var badName = !/^[A-Za-z][A-Za-z .]{1,59}$/.test(name.value.trim());
       var badPhone = !/^[6-9]\d{9}$/.test(digits);
       setError(name, badName);
       setError(phone, badPhone);
       if (badName || badPhone) { (badName ? name : phone).focus(); return; }
-
-      if (!cfg.formEndpoint) {
-        status.textContent = "Sign-ups are not open yet. Please check back soon.";
-        status.className = "form__note is-error";
-        return;
-      }
-
-      button.disabled = true;
-      button.textContent = "Reserving…";
-      fetch(cfg.formEndpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: name.value.trim(), phone: digits, source: "jee-workshop-landing" })
-      }).then(function (res) {
-        if (!res.ok) throw new Error(res.status);
-        form.reset();
-        button.textContent = "Seat reserved";
-        status.textContent = "Done. Your joining link will arrive on WhatsApp.";
-        status.className = "form__note is-ok";
-      }).catch(function () {
-        button.disabled = false;
-        button.textContent = "Reserve my free seat";
-        status.textContent = "That did not go through. Please try again.";
-        status.className = "form__note is-error";
-      });
+      try { sessionStorage.setItem("jee-signup", JSON.stringify({ name: name.value.trim(), phone: digits })); } catch (err) {}
+      window.location.href = "register.html";
     });
   });
 })();

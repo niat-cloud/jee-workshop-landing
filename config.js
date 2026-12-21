@@ -19,7 +19,23 @@ window.WORKSHOP = {
   // Answer to "Will there be a recording?". Leave empty to hide the question.
   recordingAnswer: "",
 
-  // URL that receives sign-ups as a JSON POST: { name, phone, source }.
-  // While this is empty the form validates but does not send anything.
-  formEndpoint: ""
+  // The Google Form that stores registrations. register.html posts straight
+  // into it, so every sign-up lands in the form's responses sheet.
+  // If a question is added, removed or reworded in the form, update this block:
+  // each number is that question's entry ID in the form.
+  googleForm: {
+    action: "https://docs.google.com/forms/d/e/1FAIpQLSeyYIf_3dbVTxrROOLPwba2ZJSTZGiccp37IwDN4yQ5Lkcr0w/formResponse",
+    fields: {
+      name: "entry.851140833",
+      phone: "entry.352678481",
+      college: "entry.459122560",
+      city: "entry.1661405601",
+      address: "entry.1694144977",
+      standard: "entry.966130918",
+      stream: "entry.625506671",
+      slot: "entry.1817609199"
+    },
+    // Must match the "Available Slot" option in the form exactly.
+    slot: "23 Dec, 7:30 PM"
+  }
 };

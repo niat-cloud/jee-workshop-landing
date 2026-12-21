@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reserve your free seat | JEE Main strategy workshop | NIAT</title>
+<meta name="description" content="Reserve a free seat in the 1-hour live JEE Main strategy workshop taught by IIT students.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/niat-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:ital,wght@0,700;1,500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="reg-page">
+
+<div class="urgency" id="urgency" hidden>
+  <div class="wrap urgency__row">
+    <span class="urgency__days" data-if="timeLeft"><span data-text="timeLeft"></span> left to register</span>
+    <span data-if="sessionLine">Live once: <span data-text="sessionLine"></span></span>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap nav__row">
+    <a class="brand" href="index.html" aria-label="NxtWave Institute of Advanced Technologies, back to the workshop page">
+      <img src="assets/niat-logo.png" alt="" width="48" height="48">
+      <span>NxtWave Institute of<br>Advanced Technologies</span>
+    </a>
+    <a class="backlink" href="index.html">Back to workshop</a>
+  </div>
+</header>
+
+<main class="wrap reg">
+
+  <aside class="reg__side">
+    <p class="eyebrow">Free workshop • Live online • 1 hour</p>
+    <h1 class="display">Reserve your <em>free seat.</em></h1>
+    <p class="lead">One minute to fill. The joining link comes on WhatsApp.</p>
+    <dl class="reg__facts">
+      <div><dt>Date</dt><dd data-text="workshopDate">TBA</dd></div>
+      <div><dt>Time (IST)</dt><dd data-text="workshopTime">TBA</dd></div>
+      <div><dt>Where</dt><dd>Online, on your phone</dd></div>
+      <div><dt>Fee</dt><dd>₹0</dd></div>
+    </dl>
+  </aside>
+
+  <section class="reg__card" aria-live="polite">
+
+    <form class="form" id="register-form" data-register novalidate>
+      <div>
+        <span class="tag" data-if="formTag" data-text="formTag"></span>
+        <h2>Your details</h2>
+      </div>
+
+      <div class="field">
+        <label for="name">Your name</label>
+        <input id="name" name="name" type="text" autocomplete="name" placeholder="Full name" required>
+        <p class="field__error" hidden>Enter your name, letters only.</p>
+      </div>
+
+      <div class="field">
+        <label for="phone">WhatsApp number</label>
+        <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number" required>
+        <p class="field__error" hidden>Enter a 10-digit mobile number.</p>
+      </div>
+
+      <div class="field">
+        <label for="college">School or college name</label>
+        <input id="college" name="college" type="text" autocomplete="organization" placeholder="Full name of your school or college" required>
+        <p class="field__error" hidden>Enter the full name of your school or college.</p>
+      </div>
+
+      <div class="field">
+        <label for="city">School or college city</label>
+        <input id="city" name="city" type="text" autocomplete="address-level2" placeholder="City or town" required>
+        <p class="field__error" hidden>Enter a city or town name, letters only.</p>
+      </div>
+
+      <div class="field">
+        <label for="address">School or college address</label>
+        <textarea id="address" name="address" rows="3" autocomplete="street-address" placeholder="Area, city, district and PIN code" required></textarea>
+        <p class="field__error" hidden>Enter the complete address with PIN code.</p>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="standard">Class</label>
+          <select id="standard" name="standard" required>
+            <option value="">Select</option>
+            <option>Class 11</option>
+            <option>Class 12</option>
+          </select>
+          <p class="field__error" hidden>Select your class.</p>
+        </div>
+        <div class="field">
+          <label for="stream">Stream</label>
+          <select id="stream" name="stream" required>
+            <option value="">Select</option>
+            <option>MPC</option>
+            <option>BiPC</option>
+            <option>MEC / CEC / Commerce</option>
+            <option>HEC / Arts / Others</option>
+          </select>
+          <p class="field__error" hidden>Select your stream.</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="field__label">Slot</span>
+        <p class="slot"><span class="slot__dot" aria-hidden="true"></span><span data-text="slotLine">Live session</span></p>
+      </div>
+
+      <button class="btn btn--full" type="submit">Reserve my free seat</button>
+      <p class="form__note" data-status>₹0 fee, no card. We use your number only to send the joining link.</p>
+    </form>
+
+    <div class="done" id="done" hidden tabindex="-1">
+      <span class="done__tick" aria-hidden="true"></span>
+      <h2>Your seat is reserved<span id="done-name"></span>.</h2>
+      <p class="lead" data-text="doneLine">The joining link will arrive on WhatsApp.</p>
+      <ul class="done__list">
+        <li>Keep your last mock paper nearby.</li>
+        <li>Bring one question you are stuck on.</li>
+      </ul>
+      <a class="btn" href="index.html#agenda">See the agenda</a>
+    </div>
+
+  </section>
+</main>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+<script src="register.js"></script>
+</body>
+</html>
