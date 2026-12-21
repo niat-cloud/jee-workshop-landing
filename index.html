@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free JEE Main January strategy workshop | NIAT</title>
+<meta name="description" content="A free 2-hour live workshop where IIT students show Class 12 students what to revise, what to skip and what to attempt first in JEE Main January.">
+<link rel="icon" href="assets/niat-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:ital,wght@0,700;1,500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="urgency" id="urgency" hidden>
+  <div class="wrap urgency__row">
+    <span class="urgency__days" data-if="daysLeft"><span data-text="daysLeft"></span> days to JEE Main January</span>
+    <span data-if="sessionLine">One live session: <span data-text="sessionLine"></span></span>
+    <span data-if="closingDate">Registration closes <span data-text="closingDate"></span></span>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap nav__row">
+    <a class="brand" href="#top" aria-label="NxtWave Institute of Advanced Technologies">
+      <img src="assets/niat-logo.png" alt="" width="48" height="48">
+      <span>NxtWave Institute of<br>Advanced Technologies</span>
+    </a>
+    <nav class="nav__links" aria-label="Page sections">
+      <a href="#agenda">Agenda</a>
+      <a href="#mentors">Mentors</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn--small" href="#register">Reserve my free seat</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="eyebrow eyebrow--dot">Free workshop • Live online • 2 hours • Class 12 • JEE Main January</p>
+      <h1>Your last 30 days before JEE Main need a plan. Get one from IITians in <em>2 hours.</em></h1>
+      <p class="lead">IIT students show you what to revise, what to skip and what to attempt first.</p>
+      <dl class="meta">
+        <div><dt>Date</dt><dd data-text="workshopDate">TBA</dd></div>
+        <div><dt>Time (IST)</dt><dd data-text="workshopTime">TBA</dd></div>
+        <div><dt>Where</dt><dd>Online, on your phone</dd></div>
+        <div><dt>Fee</dt><dd>₹0</dd></div>
+      </dl>
+      <div class="plan">
+        <div class="plan__head">
+          <span class="plan__title">The 30-day plan you build live</span>
+          <span class="plan__legend"><span><i class="sw sw--mock"></i>Mock Tests</span><span><i class="sw sw--rev"></i>Revision</span></span>
+        </div>
+        <ol class="plan__grid" id="plan-grid" aria-label="Example 30-day plan"></ol>
+      </div>
+    </div>
+
+    <div class="signup" id="register">
+      <img class="signup__photo" src="assets/hero.png" alt="A student studying at a desk with a laptop and notebook" width="522" height="260">
+      <form class="form" data-signup novalidate>
+        <div>
+          <span class="tag" data-if="formTag" data-text="formTag"></span>
+          <h2>Reserve your free seat</h2>
+        </div>
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="Full name" required>
+          <p class="field__error" id="name-error" hidden>Enter your name.</p>
+        </div>
+        <div class="field">
+          <label for="phone">WhatsApp number</label>
+          <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number" required>
+          <p class="field__error" id="phone-error" hidden>Enter a 10-digit mobile number.</p>
+        </div>
+        <button class="btn btn--full" type="submit">Reserve my free seat</button>
+        <p class="form__note" data-status>₹0 fee, no card. The joining link comes on WhatsApp.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="pain wrap">
+  <div class="pain__copy">
+    <p class="eyebrow">Sound familiar?</p>
+    <h2 class="display">Stuck at the same <em>mock score?</em></h2>
+    <ul class="quotes">
+      <li>“My mocks are stuck at 120 to 150.”</li>
+      <li>“I lose marks on questions I knew.”</li>
+      <li>“I still have backlog.”</li>
+    </ul>
+    <a class="textlink" href="#register">Fix all three in 2 hours</a>
+  </div>
+  <figure class="score">
+    <figcaption class="score__head"><span>Full mock test 6 · Result</span><span class="score__tag">Example, not real data</span></figcaption>
+    <p class="score__total"><strong>139</strong> / 300</p>
+    <p class="score__label">Last six mocks</p>
+    <div class="bars" aria-hidden="true">
+      <div><span>132</span><i style="height:53px"></i></div>
+      <div><span>141</span><i style="height:56px"></i></div>
+      <div><span>136</span><i style="height:54px"></i></div>
+      <div><span>144</span><i style="height:58px"></i></div>
+      <div><span>138</span><i style="height:55px"></i></div>
+      <div class="is-now"><span>139</span><i style="height:56px"></i></div>
+    </div>
+    <p class="score__label">Where the other 161 marks went</p>
+    <ul class="leaks">
+      <li><span>Left unattempted</span><b>88</b><i><u style="width:55%"></u></i></li>
+      <li><span>Wrong answers, with −1 each</span><b>45</b><i><u style="width:28%"></u></i></li>
+      <li><span>Knew it, slipped on calculation</span><b>28</b><i><u style="width:17%"></u></i></li>
+    </ul>
+  </figure>
+</section>
+
+<section class="agenda wrap" id="agenda">
+  <div class="center">
+    <p class="eyebrow">Workshop agenda</p>
+    <h2 class="display">Two hours. <em>One JEE plan.</em></h2>
+  </div>
+  <ol class="cards">
+    <li class="card">
+      <div class="card__art" style="background:#FFF0E5"><img src="assets/agenda1.png" alt="" width="274" height="149" loading="lazy"></div>
+      <div class="card__body"><p class="card__step">01 / 25 min</p><h3>What should I revise?</h3><p>Pick the chapters worth your last month.</p></div>
+    </li>
+    <li class="card">
+      <div class="card__art" style="background:#FFF4D9"><img src="assets/agenda2.png" alt="" width="274" height="149" loading="lazy"></div>
+      <div class="card__body"><p class="card__step">02 / 30 min</p><h3>Attempt or skip?</h3><p>Learn which questions to solve first.</p></div>
+    </li>
+    <li class="card">
+      <div class="card__art" style="background:#FCEAE6"><img src="assets/agenda3.png" alt="" width="274" height="149" loading="lazy"></div>
+      <div class="card__body"><p class="card__step">03 / 45 min</p><h3>Plan your 30 days</h3><p>Map your mocks, revision and review days.</p></div>
+    </li>
+    <li class="card">
+      <div class="card__art" style="background:#FBF1DA"><img src="assets/agenda4.png" alt="" width="274" height="149" loading="lazy"></div>
+      <div class="card__body"><p class="card__step">04 / 20 min</p><h3>Ask IITians live</h3><p>Boards, exam-day nerves, anything.</p></div>
+    </li>
+  </ol>
+  <div class="band">
+    <p>Every unplanned day is one less before JEE Main.</p>
+    <a class="btn btn--cream" href="#register">Reserve my free seat</a>
+  </div>
+</section>
+
+<section class="mentors" id="mentors">
+  <div class="wrap mentors__grid">
+    <img class="mentors__art" src="assets/mentors.png" alt="Illustration of two students working at a laptop on a campus" width="598" height="448" loading="lazy">
+    <div class="mentors__copy">
+      <p class="eyebrow">Your mentors</p>
+      <h2 class="display">Ask IITians <em>live.</em></h2>
+      <p class="lead">Bring your last mock score and one question.</p>
+      <h3 class="mentors__sub">Questions you can ask</h3>
+      <ul class="asks">
+        <li>My mock score dropped. What should I change this week?</li>
+        <li>How did you balance boards and JEE in the same week?</li>
+        <li>How do I know when to move on from a tricky question?</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="faq wrap" id="faq">
+  <div class="faq__head">
+    <div>
+      <p class="eyebrow">FAQ</p>
+      <h2 class="display">Before you<br><em>sign up.</em></h2>
+    </div>
+    <img src="assets/faq.png" alt="" width="276" height="182" loading="lazy">
+  </div>
+  <div class="faq__list">
+    <details name="faq" open>
+      <summary>Is the workshop really free?</summary>
+      <p>Yes. ₹0, no card.</p>
+    </details>
+    <details name="faq">
+      <summary>Who is it for?</summary>
+      <p>Class 12 students writing JEE Main this January.</p>
+    </details>
+    <details name="faq">
+      <summary>Can I join from my phone?</summary>
+      <p>Yes. Keep your last mock paper nearby.</p>
+    </details>
+    <details name="faq" data-if="recordingAnswer">
+      <summary>Will there be a recording?</summary>
+      <p data-text="recordingAnswer"></p>
+    </details>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="close">
+    <div class="close__copy">
+      <h2>JEE Main won’t wait. Plan your last 30 days.</h2>
+      <p data-text="closeLine">Live online · Free</p>
+    </div>
+    <form class="form form--compact" data-signup novalidate>
+      <div class="field">
+        <label for="name2">Your name</label>
+        <input id="name2" name="name" type="text" autocomplete="name" placeholder="Full name" required>
+        <p class="field__error" hidden>Enter your name.</p>
+      </div>
+      <div class="field">
+        <label for="phone2">WhatsApp number</label>
+        <input id="phone2" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number" required>
+        <p class="field__error" hidden>Enter a 10-digit mobile number.</p>
+      </div>
+      <button class="btn btn--full" type="submit">Reserve my free seat</button>
+      <p class="form__note" data-status>₹0 fee, no card. The joining link comes on WhatsApp.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__row">
+    <a class="brand brand--small" href="#top">
+      <img src="assets/niat-logo.png" alt="" width="40" height="40">
+      <span>NxtWave Institute of<br>Advanced Technologies</span>
+    </a>
+    <nav class="footer__links" aria-label="Footer">
+      <a href="#agenda">Agenda</a>
+      <a href="#mentors">Mentors</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+  <p class="wrap footer__legal">© <span id="year"></span> NxtWave Institute of Advanced Technologies.</p>
+</footer>
+
+<div class="sticky">
+  <div><strong data-if="daysLeft"><span data-text="daysLeft"></span> days left</strong><span>Free · 2 hours</span></div>
+  <a class="btn" href="#register">Reserve my free seat</a>
+</div>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
