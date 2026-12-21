@@ -26,7 +26,9 @@
 
   function compute() {
     var now = new Date();
-    var v = { recordingAnswer: cfg.recordingAnswer || "", workshopDate: "", workshopTime: "", sessionLine: "", daysLeft: "", timeLeft: timeLeft(now), formTag: "", closeLine: "", slotLine: "", doneLine: "" };
+    var sp = cfg.speaker || {};
+    var v = { recordingAnswer: cfg.recordingAnswer || "", cantAttendAnswer: cfg.cantAttendAnswer || "", platform: cfg.platform || "", seatsLine: cfg.seats > 0 ? "Limited to " + cfg.seats + " seats" : "",
+      speakerName: sp.name || "", speakerCollege: [sp.iit, sp.branch].filter(Boolean).join(" · "), speakerRank: sp.rank || "", speakerRole: sp.role || "", workshopDate: "", workshopTime: "", sessionLine: "", daysLeft: "", timeLeft: timeLeft(now), formTag: "", closeLine: "", slotLine: "", doneLine: "" };
     closed = !!closes && now >= closes;
     if (start) {
       v.workshopDate = fmt(start, { weekday: "short", day: "numeric", month: "short" });
@@ -63,6 +65,30 @@
   window.WORKSHOP_STATE = { isClosed: function () { return closed; } };
   render();
   setInterval(render, 1000);
+
+  // ---- speaker photo and footer contact, both from config ---------------
+  var photo = document.getElementById("speaker-photo");
+  if (photo && cfg.speaker && cfg.speaker.photo) {
+    photo.src = cfg.speaker.photo;
+    photo.alt = cfg.speaker.name || "";
+    photo.hidden = false;
+  }
+  var contact = document.getElementById("contact");
+  var ct = cfg.contact || {};
+  if (contact) {
+    var links = [];
+    if (/^[0-9]{10,13}$/.test(ct.whatsapp || "")) links.push(["https://wa.me/" + ct.whatsapp, "WhatsApp us"]);
+    if (ct.email) links.push(["mailto:" + ct.email, ct.email]);
+    ["instagram", "youtube", "linkedin"].forEach(function (k) {
+      if (/^https:\/\//.test(ct[k] || "")) links.push([ct[k], k.charAt(0).toUpperCase() + k.slice(1)]);
+    });
+    links.forEach(function (l) {
+      var a = document.createElement("a");
+      a.href = l[0]; a.textContent = l[1];
+      contact.appendChild(a);
+    });
+    contact.hidden = !links.length;
+  }
 
   var year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();

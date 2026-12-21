@@ -19,6 +19,28 @@ window.WORKSHOP = {
   // Answer to "Will there be a recording?". Leave empty to hide the question.
   recordingAnswer: "",
 
+  // Answer to "What if I can't attend live?". Leave empty to hide the question.
+  cantAttendAnswer: "",
+
+  // Where the session happens, e.g. "Zoom" or "YouTube Live".
+  // Leave empty to show "Live online".
+  platform: "",
+
+  // The mentor. Fill in real details only. With the name empty, the profile
+  // card is hidden and the section shows its general copy.
+  speaker: {
+    name: "",    // e.g. "Full Name"
+    iit: "",     // e.g. "IIT Bombay"
+    branch: "",  // e.g. "Computer Science"
+    rank: "",    // e.g. "AIR 312, JEE Advanced 2019"
+    role: "",    // e.g. "Software Engineer at ..."
+    photo: ""    // e.g. "assets/speaker.jpg"
+  },
+
+  // Footer contact and social links. Empty ones are hidden.
+  // whatsapp: digits only with country code, e.g. "919876543210".
+  contact: { whatsapp: "", email: "", instagram: "", youtube: "", linkedin: "" },
+
   // The Google Form that stores registrations. register.html posts straight
   // into it, so every sign-up lands in the form's responses sheet.
   // If a question is added, removed or reworded in the form, update this block:
