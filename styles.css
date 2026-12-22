@@ -412,3 +412,4 @@ h1 { font-size: clamp(40px, 5.8vw, 72px); line-height: 1.04; font-weight: 700; l
   .speaker__cta .btn { width: 100%; }
   .faq { padding-top: 44px; padding-bottom: 8px; }
 }
+.fix .display em { white-space: normal; }
