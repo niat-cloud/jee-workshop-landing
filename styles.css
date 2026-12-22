@@ -417,3 +417,54 @@ h1 em { white-space: normal; }
 h1 { font-size: clamp(31px, 4.3vw, 58px); text-wrap: wrap; }
 h1 em { display: block; }
 @media (min-width: 1001px) and (max-width: 1279px) { h1 { font-size: 3.3vw; } }
+
+/* ================= alignment and type pass =================
+   One type scale, one section rhythm, everything on the same left edge. */
+h1 { font-size: clamp(32px, 4.3vw, 56px); line-height: 1.06; }
+.display, .learn__grid .display, .faq .display { font-size: clamp(28px, 3.4vw, 44px); line-height: 1.12; margin-top: 12px; }
+.eyebrow, .eyebrow--dot { font-size: 12px; letter-spacing: 0.1em; line-height: 18px; }
+.lead { font-size: clamp(16px, 1.4vw, 18px); line-height: 1.55; }
+.card h3, .problems .card h3 { font-size: 20px; line-height: 26px; }
+.form h2 { font-size: 24px; }
+
+/* hero: text and form share the same top and bottom edge */
+.hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 64px; align-items: stretch; padding-top: 64px; padding-bottom: 64px; }
+.hero__copy { justify-content: flex-start; gap: 20px; }
+.hero__copy .meta { margin-top: auto; }
+.signup { align-self: stretch; display: flex; border-radius: 16px; }
+.signup .form { flex: 1; justify-content: center; padding: 28px; gap: 18px; }
+.field input { height: 50px; }
+.meta { padding-top: 20px; }
+.meta div:has(.clock) { text-align: left; }
+
+/* sections: same vertical rhythm */
+.problems, .faq { padding-top: 80px; padding-bottom: 80px; }
+.fix .speaker { padding-top: 80px; padding-bottom: 80px; align-items: center; }
+.problems .cards { margin-top: 32px; }
+.speaker__copy .lead, .learn__grid .lead { margin-top: 16px; }
+.ticks { margin-top: 22px; }
+.speaker__cta { margin-top: 26px; }
+.footer { margin-top: 0; }
+.faq__head img { width: 200px; margin-top: 24px; }
+
+@media (min-width: 1001px) and (max-width: 1279px) { h1 { font-size: 3.3vw; } .hero__grid { gap: 48px; } }
+@media (max-width: 1000px) {
+  .hero__grid { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 48px; padding-bottom: 48px; }
+  .signup { max-width: 520px; }
+  .hero__copy .meta { margin-top: 8px; }
+  .faq__head img { width: 130px; margin: 0; }
+}
+@media (max-width: 640px) {
+  .hero__grid { padding-top: 28px; padding-bottom: 32px; gap: 22px; }
+  .signup .form { padding: 20px; gap: 16px; }
+  .form h2 { font-size: 22px; }
+  .hero__copy .meta, .meta { margin-top: 0; padding-top: 18px; }
+  .problems, .faq { padding-top: 48px; padding-bottom: 48px; }
+  .fix .speaker { padding-top: 48px; padding-bottom: 48px; }
+  .problems .cards { margin-top: 22px; }
+  .problems .card h3 { font-size: 18px; line-height: 23px; }
+  .faq__head img { width: 96px; }
+  .footer { padding-bottom: 96px; }
+}
+@media (max-width: 640px) { .eyebrow--dot { font-size: 10.5px; letter-spacing: 0.06em; } }
+.card__body { padding-bottom: 20px; }
