@@ -507,3 +507,34 @@ h1 { font-size: clamp(32px, 4.3vw, 56px); line-height: 1.06; }
   .offer__clock { font-size: 22px; }
 }
 @media (max-width: 640px) { .panel h1 { font-size: clamp(25px, 7.4vw, 32px); } }
+
+/* ================= hero pass styled as a ticket, gently floating ================= */
+.ticket { --mono: "DM Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace; position: relative; color: var(--ink); font-family: var(--mono); text-transform: uppercase;
+  filter: drop-shadow(0 22px 26px rgba(0, 0, 0, 0.35)); transform: rotate(2.5deg); }
+.ticket__main, .ticket__stub { background-color: #FFF8EC; background-image: radial-gradient(#E6D9C6 1px, transparent 1px); background-size: 16px 16px; padding: 28px 30px;
+  --notch: radial-gradient(circle 13px at 0 var(--edge), transparent 12.5px, #000 13px), radial-gradient(circle 13px at 100% var(--edge), transparent 12.5px, #000 13px);
+  -webkit-mask: var(--notch); mask: var(--notch); -webkit-mask-composite: source-in; mask-composite: intersect; }
+.ticket__main { --edge: 100%; border-radius: 20px 20px 0 0; padding-bottom: 26px; }
+.ticket__stub { --edge: 0; border-radius: 0 0 20px 20px; padding-top: 24px; position: relative; }
+.ticket__stub::before { content: ""; position: absolute; left: 22px; right: 22px; top: 0; border-top: 2px dashed #CDBDA8; }
+.ticket__row { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; letter-spacing: 0.14em; color: var(--crimson); }
+.ticket__price { margin-top: 14px; font-family: "DM Sans", system-ui, sans-serif; font-size: 60px; line-height: 0.95; font-weight: 700; letter-spacing: 0.04em; color: var(--crimson); }
+.ticket__sub { margin-top: 10px; font-size: 12px; letter-spacing: 0.08em; color: var(--body); }
+.ticket__facts { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 10px; margin-top: 22px; padding-top: 16px; border-top: 1px solid #DCCDB8; }
+.ticket__facts dt, .ticket__label { font-size: 10.5px; letter-spacing: 0.14em; color: var(--mute); }
+.ticket__facts dd { margin-top: 5px; font-size: 14px; letter-spacing: 0.02em; white-space: nowrap; }
+.ticket__clock { margin-top: 6px; font-size: 23px; letter-spacing: 0.02em; text-transform: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ticket__bars { margin-top: 18px; height: 34px; opacity: 0.85;
+  background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 5px, var(--ink) 5px 6px, transparent 6px 10px, var(--ink) 10px 13px, transparent 13px 15px, var(--ink) 15px 16px, transparent 16px 21px); }
+@keyframes ticket-float { 0%, 100% { transform: translateY(0) rotate(2.5deg); } 50% { transform: translateY(-12px) rotate(1.2deg); } }
+@media (prefers-reduced-motion: no-preference) { .ticket { animation: ticket-float 5s ease-in-out infinite; } }
+@media (max-width: 1000px) { .ticket { max-width: 400px; } }
+@media (max-width: 640px) {
+  .ticket { transform: rotate(1.5deg); margin: 4px 6px 8px; }
+  @keyframes ticket-float { 0%, 100% { transform: translateY(0) rotate(1.5deg); } 50% { transform: translateY(-8px) rotate(0.6deg); } }
+  .ticket__main, .ticket__stub { padding: 22px 22px; }
+  .ticket__price { font-size: 50px; }
+  .ticket__clock { font-size: 20px; }
+  .ticket__facts dd { font-size: 13px; }
+}
+@media (max-width: 380px) { .ticket__clock { font-size: 17.5px; } .ticket__facts dd { font-size: 12px; } }

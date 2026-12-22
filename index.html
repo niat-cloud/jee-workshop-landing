@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/niat-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:ital,wght@0,700;1,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=DM+Sans:wght@400;500;600;700&family=Newsreader:ital,wght@0,700;1,500&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -44,13 +44,23 @@
         </ul>
         <a class="btn panel__btn" href="register.html">Register now for free</a>
       </div>
-      <aside class="offer">
-        <p class="offer__label">Webinar fee</p>
-        <p class="offer__price">FREE</p>
-        <p class="offer__note">₹0. No card needed.</p>
-        <div data-if="timeLeftLong">
-          <p class="offer__label offer__label--gap">Registration closes in</p>
-          <p class="offer__clock" data-text="timeLeftLong"></p>
+      <aside class="ticket" aria-label="Your free webinar pass">
+        <div class="ticket__main">
+          <p class="ticket__row"><span>Admit one</span><span>JEE webinar</span></p>
+          <p class="ticket__price">FREE</p>
+          <p class="ticket__sub">Entry ₹0 · No card needed</p>
+          <dl class="ticket__facts">
+            <div><dt>Date</dt><dd data-text="workshopDate">TBA</dd></div>
+            <div><dt>Time</dt><dd data-text="workshopTime">TBA</dd></div>
+            <div><dt>Length</dt><dd>1 hour</dd></div>
+          </dl>
+        </div>
+        <div class="ticket__stub">
+          <div data-if="timeLeftLong">
+            <p class="ticket__label">Registration closes in</p>
+            <p class="ticket__clock" data-text="timeLeftLong"></p>
+          </div>
+          <div class="ticket__bars" aria-hidden="true"></div>
         </div>
       </aside>
     </div>
