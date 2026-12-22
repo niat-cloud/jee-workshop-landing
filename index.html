@@ -94,20 +94,42 @@
 
 <section class="fix" id="mentor">
   <div class="wrap speaker">
-    <div class="speaker__copy">
-      <p class="eyebrow">The fix</p>
-      <h2 class="display">Talk to an IITian. <em>Free, for 1 hour.</em></h2>
-      <p class="lead">A live webinar with someone who faced the same problems and cleared JEE. Ask yours.</p>
-      <ul class="ticks">
-        <li>Join from home, on your phone.</li>
-        <li>Bring your friends along.</li>
-      </ul>
+    <div class="speaker__copy" data-reveal>
+      <p class="eyebrow">Inside the session</p>
+      <h2 class="display">Three answers you <em>walk out with.</em></h2>
+      <ol class="answers">
+        <li><span class="answers__n">01</span><div><h3>JEE or Inter today?</h3><p>How to split your week when both exams are close.</p></div></li>
+        <li><span class="answers__n">02</span><div><h3>Why is my mock score stuck?</h3><p>Where the marks leak, and what to fix first.</p></div></li>
+        <li><span class="answers__n">03</span><div><h3>Where do I find the time?</h3><p>A study day that fits around college and coaching.</p></div></li>
+      </ol>
+      <p class="answers__note">Live with an IITian who cleared JEE. Join from home, on your phone. Bring your friends along.</p>
       <div class="speaker__cta">
         <a class="btn" href="register.html">Reserve my free seat</a>
         <a class="btn btn--ghost" id="invite" href="register.html" target="_blank" rel="noopener">Invite friends on WhatsApp</a>
       </div>
     </div>
-    <img class="speaker__art" src="assets/mentor-desk.svg" alt="Illustration of a study desk with a lamp, an open notebook and a graduation cap resting on a stack of books" width="480" height="400" loading="lazy">
+    <div class="room speaker__art" data-reveal aria-label="Preview of the live session: students ask questions and the IITian answers them live">
+      <span class="room__halo" aria-hidden="true"></span>
+      <div class="room__card">
+        <div class="room__bar">
+          <span class="room__avatar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11.5V16c1.8 1.6 3.8 2.3 6 2.3s4.2-.7 6-2.3v-4.5"/><path d="M22 9v5"/></svg></span>
+          <div class="room__who"><strong>IITian mentor</strong><span data-text="sessionLine">Date to be announced</span></div>
+          <span class="room__live"><i aria-hidden="true"></i>Live soon</span>
+        </div>
+        <div class="room__chat">
+          <p class="room__label">Questions students bring</p>
+          <p class="bubble bubble--q" style="--d:0.5s">JEE or Inter, what do I study this week?</p>
+          <p class="bubble bubble--q" style="--d:1.2s">I study daily. Why is my mock score the same?</p>
+          <p class="bubble bubble--q" style="--d:1.9s">College till 4, coaching till 8. When do I revise?</p>
+          <div class="bubble bubble--a" style="--d:2.8s">
+            <span class="bubble__from">IITian is answering<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></span>
+            <span class="bubble__lines" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="bubble__lock"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Answered live in the session</span>
+          </div>
+        </div>
+        <a class="room__ask" href="register.html" style="--d:3.5s"><span>Your question goes here</span><b aria-hidden="true">→</b></a>
+      </div>
+    </div>
     <figure class="profile" data-if="speakerName">
       <img id="speaker-photo" alt="" hidden>
       <figcaption>

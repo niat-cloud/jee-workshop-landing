@@ -139,15 +139,19 @@
   // register.html, which asks the remaining questions and saves everything.
   // Closing call to action: play its entrance when it scrolls into view,
   // and let a soft light follow the pointer across the panel.
-  var cta = document.querySelector("[data-reveal]");
-  if (cta) {
+  var reveals = document.querySelectorAll("[data-reveal]");
+  if (reveals.length) {
     document.documentElement.classList.add("js");
-    if ("IntersectionObserver" in window) {
-      var ctaSeen = new IntersectionObserver(function (entries) {
-        if (entries[0].isIntersecting) { cta.classList.add("is-in"); ctaSeen.disconnect(); }
-      }, { threshold: 0.3 });
-      ctaSeen.observe(cta);
-    } else { cta.classList.add("is-in"); }
+    reveals.forEach(function (el) {
+      if (!("IntersectionObserver" in window)) { el.classList.add("is-in"); return; }
+      var seen = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) { el.classList.add("is-in"); seen.disconnect(); }
+      }, { threshold: 0.25 });
+      seen.observe(el);
+    });
+  }
+  var cta = document.querySelector(".cta__panel");
+  if (cta) {
     cta.addEventListener("pointermove", function (e) {
       var r = cta.getBoundingClientRect();
       cta.style.setProperty("--mx", (e.clientX - r.left) + "px");
