@@ -413,3 +413,7 @@ h1 { font-size: clamp(40px, 5.8vw, 72px); line-height: 1.04; font-weight: 700; l
   .faq { padding-top: 44px; padding-bottom: 8px; }
 }
 .fix .display em { white-space: normal; }
+h1 em { white-space: normal; }
+h1 { font-size: clamp(31px, 4.3vw, 58px); text-wrap: wrap; }
+h1 em { display: block; }
+@media (min-width: 1001px) and (max-width: 1279px) { h1 { font-size: 3.3vw; } }
