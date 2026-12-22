@@ -90,6 +90,14 @@
     contact.hidden = !links.length;
   }
 
+  // "Invite friends" opens WhatsApp with a ready message and this page's link.
+  var invite = document.getElementById("invite");
+  if (invite) {
+    var when = start ? " on " + compute().sessionLine : "";
+    var msg = "Free 1-hour JEE webinar with an IITian" + when + ". I am joining. Reserve your free seat: " + location.href.split("#")[0];
+    invite.href = "https://wa.me/?text=" + encodeURIComponent(msg);
+  }
+
   var year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 

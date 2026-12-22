@@ -390,3 +390,25 @@ h1 { font-size: clamp(40px, 5.8vw, 72px); line-height: 1.04; font-weight: 700; l
   .speaker:has(.profile[hidden]) { grid-template-columns: minmax(0, 1fr); }
   .speaker__art { max-width: 460px; }
 }
+
+/* ---- short page: problems, then the fix ---- */
+.problems { padding-top: 80px; padding-bottom: 88px; }
+.problems .cards { margin: 36px 0 0; }
+.problems .card h3 { margin: 4px 0 8px; }
+.fix { background: var(--band); }
+.fix .speaker { padding-top: 80px; padding-bottom: 80px; }
+.speaker__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.btn--ghost { background: transparent; color: var(--crimson); box-shadow: inset 0 0 0 2px var(--crimson); }
+.btn--ghost:hover { background: #FBEAE6; color: var(--crimson-dark); }
+.faq { padding-top: 80px; padding-bottom: 40px; }
+@media (max-width: 640px) {
+  .problems { padding-top: 44px; padding-bottom: 48px; }
+  .problems .cards { margin-top: 24px; }
+  .problems .card { align-items: center; }
+  .problems .card__art { flex: 0 0 112px; }
+  .problems .card__art img { width: 100%; max-width: 100%; }
+  .problems .card h3 { margin: 0 0 6px; }
+  .fix .speaker { padding-top: 44px; padding-bottom: 44px; }
+  .speaker__cta .btn { width: 100%; }
+  .faq { padding-top: 44px; padding-bottom: 8px; }
+}
