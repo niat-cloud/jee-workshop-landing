@@ -381,3 +381,12 @@ h1 { font-size: clamp(40px, 5.8vw, 72px); line-height: 1.04; font-weight: 700; l
 
 /* hero without the plan card: centre the copy beside the form */
 @media (min-width: 1001px) { .hero__copy { justify-content: center; } }
+
+/* mentor section: desk illustration until a real profile is filled in */
+.speaker:has(.profile[hidden]) { grid-template-columns: minmax(0, 1fr) minmax(0, 480px); }
+.speaker__art { width: 100%; }
+.speaker:has(.profile:not([hidden])) .speaker__art { display: none; }
+@media (max-width: 1000px) {
+  .speaker:has(.profile[hidden]) { grid-template-columns: minmax(0, 1fr); }
+  .speaker__art { max-width: 460px; }
+}
