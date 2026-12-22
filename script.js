@@ -137,6 +137,24 @@
   // ---- sign-up forms (landing page) ------------------------------------
   // The two short forms collect name and number, then hand over to
   // register.html, which asks the remaining questions and saves everything.
+  // Closing call to action: play its entrance when it scrolls into view,
+  // and let a soft light follow the pointer across the panel.
+  var cta = document.querySelector("[data-reveal]");
+  if (cta) {
+    document.documentElement.classList.add("js");
+    if ("IntersectionObserver" in window) {
+      var ctaSeen = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) { cta.classList.add("is-in"); ctaSeen.disconnect(); }
+      }, { threshold: 0.3 });
+      ctaSeen.observe(cta);
+    } else { cta.classList.add("is-in"); }
+    cta.addEventListener("pointermove", function (e) {
+      var r = cta.getBoundingClientRect();
+      cta.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      cta.style.setProperty("--my", (e.clientY - r.top) + "px");
+    });
+  }
+
   function setError(input, show) {
     var msg = input.parentNode.querySelector(".field__error");
     input.setAttribute("aria-invalid", show ? "true" : "false");
