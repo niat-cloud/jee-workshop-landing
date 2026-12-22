@@ -24,11 +24,19 @@
     return pad(Math.floor(secs / 3600)) + ":" + pad(Math.floor(secs / 60) % 60) + ":" + pad(secs % 60);
   }
 
+  // Same countdown, spelled out: "01d : 08h : 33m : 21s".
+  function timeLeftLong(now) {
+    if (!closes) return "";
+    var secs = Math.floor((closes - now) / 1000);
+    if (secs <= 0) return "";
+    return pad(Math.floor(secs / 86400)) + "d : " + pad(Math.floor(secs / 3600) % 24) + "h : " + pad(Math.floor(secs / 60) % 60) + "m : " + pad(secs % 60) + "s";
+  }
+
   function compute() {
     var now = new Date();
     var sp = cfg.speaker || {};
     var v = { recordingAnswer: cfg.recordingAnswer || "", cantAttendAnswer: cfg.cantAttendAnswer || "", platform: cfg.platform || "", seatsLine: cfg.seats > 0 ? "Limited to " + cfg.seats + " seats" : "",
-      speakerName: sp.name || "", speakerCollege: [sp.iit, sp.branch].filter(Boolean).join(" · "), speakerRank: sp.rank || "", speakerRole: sp.role || "", workshopDate: "", workshopTime: "", sessionLine: "", daysLeft: "", timeLeft: timeLeft(now), formTag: "", closeLine: "", slotLine: "", doneLine: "" };
+      speakerName: sp.name || "", speakerCollege: [sp.iit, sp.branch].filter(Boolean).join(" · "), speakerRank: sp.rank || "", speakerRole: sp.role || "", workshopDate: "", workshopTime: "", sessionLine: "", daysLeft: "", timeLeft: timeLeft(now), timeLeftLong: timeLeftLong(now), formTag: "", closeLine: "", slotLine: "", doneLine: "" };
     closed = !!closes && now >= closes;
     if (start) {
       v.workshopDate = fmt(start, { weekday: "short", day: "numeric", month: "short" });
