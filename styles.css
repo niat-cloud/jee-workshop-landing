@@ -703,3 +703,13 @@ h1 { font-size: clamp(32px, 4.3vw, 56px); line-height: 1.06; }
 .answers { margin-top: 22px; }
 @media (min-width: 1001px) { .problems .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } }
 @media (min-width: 641px) and (max-width: 1000px) { .problems .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } }
+
+/* brand lockup: shield mark with the name in the page's sans face */
+.brand { font-family: "DM Sans", system-ui, sans-serif; font-weight: 500; font-size: 17px; line-height: 21px; letter-spacing: -0.005em; gap: 12px; }
+.brand img { width: 44px; height: 48px; border-radius: 0; }
+.brand--small { font-size: 14px; line-height: 18px; }
+.brand--small img { width: 37px; height: 40px; }
+@media (max-width: 640px) { .brand { font-size: 12.5px; line-height: 15px; gap: 8px; } .brand img { width: 33px; height: 36px; } }
+.brand span { white-space: nowrap; }
+@media (max-width: 640px) { .brand { font-size: 11.5px; line-height: 14px; } .footer .brand { font-size: 13px; line-height: 16px; } }
+@media (max-width: 380px) { .brand { font-size: 10.5px; line-height: 13px; gap: 6px; } .brand img { width: 29px; height: 32px; } }

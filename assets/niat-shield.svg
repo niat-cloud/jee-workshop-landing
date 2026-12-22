@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 52" role="img" aria-label="NIAT">
+  <path d="M2 2h44v27c0 11-9 17.500-22 21.500C11 46.500 2 40 2 29z" fill="#9C1C1D"/>
+  <path d="M24 3.500v45M3.500 24.500h41" stroke="#fff" stroke-width="2"/>
+  <g fill="#fff" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="16" text-anchor="middle">
+    <text x="13" y="19">N</text><text x="35" y="19">I</text><text x="13.500" y="40">A</text><text x="34.500" y="40">T</text>
+  </g>
+</svg>
