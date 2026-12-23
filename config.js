@@ -58,8 +58,6 @@ window.WORKSHOP = {
       slot: "entry.1817609199"
     },
     // Must match the "Available Slot" option in the form exactly.
-    // The form still offers only "23 Dec, 7:30 PM". Change this line only after
-    // the option in the Google Form itself is renamed, or sign-ups stop saving.
-    slot: "23 Dec, 7:30 PM"
+    slot: "24 Dec, 7:30 PM"
   }
 };
