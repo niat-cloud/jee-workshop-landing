@@ -4,7 +4,7 @@ window.WORKSHOP = {
   // When the workshop starts, with the +05:30 offset for IST,
   // e.g. "2026-12-23T18:00:00+05:30". The date and time shown on the page and
   // the live countdown both come from this.
-  workshopStart: "2026-12-23T19:30:00+05:30",
+  workshopStart: "2026-12-24T19:30:00+05:30",
 
   // When registration really closes. Leave empty to close it when the workshop
   // starts. After this moment the forms switch to "Registration closed".
@@ -58,6 +58,8 @@ window.WORKSHOP = {
       slot: "entry.1817609199"
     },
     // Must match the "Available Slot" option in the form exactly.
+    // The form still offers only "23 Dec, 7:30 PM". Change this line only after
+    // the option in the Google Form itself is renamed, or sign-ups stop saving.
     slot: "23 Dec, 7:30 PM"
   }
 };
